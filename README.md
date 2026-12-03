@@ -1,18 +1,12 @@
 # Meerkats
 
-Aplicación web para conectar a clientes con repartidores locales y solicitar servicios de mandados.
+Aplicación web de mandados locales desarrollada por el equipo Meerkats · 4B DSM.
 
-## Funciones principales
-
-- Consultar las zonas de servicio y sus precios base.
-- Revisar el catálogo de repartidores.
-- Enviar solicitudes de servicio.
-- Publicar comentarios y consultar información de contacto.
-- Iniciar sesión para acceder a las opciones disponibles según el tipo de usuario.
+**Sitio publicado:** <https://meerkats.free.nf/>  
+**Repositorio público:** <https://github.com/jimenezjorhe354-ctrl/Meerkats>  
+**Reporte técnico U4:** [docs/REPORTE_TECNICO_U4.md](docs/REPORTE_TECNICO_U4.md)
 
 ## Equipo
-
-**Meerkats · 4B DSM**
 
 - Jorge Alberto Gómez Jiménez
 - Alan Geovany Gómez Méndez
@@ -22,51 +16,40 @@ Aplicación web para conectar a clientes con repartidores locales y solicitar se
 
 ## Tecnologías
 
-Laravel, PHP, MySQL, HTML, CSS y JavaScript.
+Laravel, PHP, MySQL, HTML, CSS, Composer, phpMyAdmin, FileZilla y GitHub.
 
-## Sitios del proyecto
+## Instalación local de esta copia
 
-- Sitio publicado: http://meerkats.free.nf/
-- Repositorio: https://github.com/jimenezjorhe354-ctrl/Meerkats
+Requisitos: PHP compatible con la versión indicada en `composer.json`, Composer y MySQL/MariaDB.
 
-## Requisitos para ejecutarlo en una computadora
-
-- PHP y Composer
-- Node.js y npm
-- MySQL o MariaDB
-
-## Instalación
-
-1. Descarga o clona este repositorio y abre una terminal dentro de la carpeta del proyecto.
-2. Instala las dependencias de PHP:
+1. Clona el repositorio y entra a la carpeta del proyecto.
+2. Instala las dependencias:
 
    ```bash
    composer install
    ```
 
-3. Crea el archivo de configuración local copiando `.env.example` como `.env`. Después, configura ahí los datos de tu base MySQL. **No publiques ni compartas el archivo `.env`**, porque puede contener contraseñas.
-4. Genera la clave de Laravel:
+3. Copia `.env.example` a `.env`, configura el acceso a una base MySQL local e importa `database/meerkats.sql`.
+4. Genera una clave para el entorno local:
 
    ```bash
    php artisan key:generate
    ```
 
-5. Crea una base de datos vacía en MySQL e importa el archivo `database/meerkats.sql`.
-6. Instala y compila los archivos del sitio:
-
-   ```bash
-   npm install
-   npm run build
-   ```
-
-7. Inicia el servidor local:
+5. Inicia Laravel:
 
    ```bash
    php artisan serve
    ```
 
-8. Abre en el navegador la dirección que muestre Laravel, normalmente `http://127.0.0.1:8000`.
+6. Abre la dirección local que indique Laravel, normalmente `http://127.0.0.1:8000`.
 
-## Archivos que se generan localmente
+## Seguridad
 
-La carpeta `vendor`, `node_modules`, los archivos compilados de `public/build` y el archivo real `.env` se generan o configuran en cada computadora y no se incluyen en el repositorio.
+El archivo `.env` real, contraseñas de MySQL, credenciales FTP y claves privadas no se deben subir. Usa `.env.example` como plantilla y guarda los secretos únicamente en el servidor.
+
+## Alcance de esta copia
+
+Esta publicación contiene el código Laravel y el respaldo SQL que se prepararon para compartir. Al compararla con el sitio, se observó que todavía faltan algunas rutas y pantallas visibles en la aplicación publicada, como el catálogo de repartidores y comentarios. El repositorio debe sincronizarse con la carpeta fuente completa antes de usarse como copia integral del sitio.
+
+El dominio actual está alojado en InfinityFree. El manual de la Unidad 4 pide usar un alojamiento distinto de InfinityFree, por lo que será necesario migrar el sitio a otro proveedor compatible para cumplir ese punto.
