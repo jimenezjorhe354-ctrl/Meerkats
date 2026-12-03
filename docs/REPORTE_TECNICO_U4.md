@@ -78,9 +78,10 @@ Meerkats es una aplicación web para conectar a personas con repartidores locale
 | Abrir la portada del dominio | Carga la portada y la navegación principal | Correcta |
 | Consultar zonas | Se muestran Centro, Zona norte y Zona sur con sus precios base | Correcta |
 | Abrir el catálogo sin sesión | El sistema dirige a la pantalla de inicio de sesión | Correcta; acceso protegido |
+| Abrir comentarios | Se muestra el formulario público para escribir un comentario | Correcta |
 | Inicio de sesión | La evidencia del equipo muestra la sesión iniciada y la opción “Cerrar sesión” | Evidencia adjunta en la presentación |
 | Crear una solicitud en el dominio público | No se confirmó una prueba enviada desde el dominio durante esta revisión | Pendiente de verificación |
-| Enviar un comentario en el dominio público | No se confirmó una prueba enviada desde el dominio durante esta revisión | Pendiente de verificación |
+| Enviar un comentario en el dominio público | No se envió para evitar agregar una publicación real sin autorización | Pendiente de verificación |
 
 ## 6. Enlaces y evidencia
 
