@@ -1,0 +1,13 @@
+/* CONTACTO: dos tarjetas, con datos compartidos desde index.php. */
+.contacto-distribucion { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.prime-contact-info, .contact-info-panel { padding: 30px; border: 1px solid var(--borde); border-radius: 14px; background: var(--blanco); }
+.contacto-page h3 { margin: 0 0 16px; font-size: 25px; color: var(--azul); }
+.contacto-page p { font-size: 15px; color: var(--gris); }
+.contacto-datos { padding: 0; margin: 0 0 18px; list-style: none; line-height: 2; }
+.contacto-page .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.contact-info-list { display: grid; gap: 14px; margin-top: 24px; }
+.contact-info-item { display: flex; align-items: start; gap: 14px; padding: 16px; background: var(--fondo); border-radius: 10px; }
+.contact-info-item > span { display: grid; place-items: center; width: 42px; height: 42px; flex-shrink: 0; border-radius: 8px; background: var(--azul); color: var(--blanco); font-weight: bold; }
+.contact-info-item strong { color: var(--azul); }
+.contact-info-item p { margin: 6px 0 0; }
+@media (max-width: 800px) { .contacto-distribucion { grid-template-columns: 1fr; } }

@@ -1,0 +1,22 @@
+/* Paleta compartida por la página, el panel y el acceso. Cambia los colores aquí. */
+:root {
+  --azul: #0A4174;          /* menú, títulos y pie */
+  --verde: #00B3A4;         /* botones */
+  --verde-oscuro: #067F77;  /* botones al pasar el cursor */
+  --blanco: #FFFFFF;       /* tarjetas y campos */
+  --celeste: #DDF5FC;      /* banner y tarjetas de Inicio */
+  --fondo: #F2F6FA;        /* fondo claro */
+  --texto: #111827;        /* texto principal */
+  --gris: #617587;         /* texto secundario */
+  --borde: #DBE5ED;        /* bordes */
+  --suave: #E9F5F3;        /* avisos y selección */
+  --rojo: #B33B47;         /* eliminar y errores */
+  --rojo-suave: #FDEAEA;
+  /* Transparencias: conservan las sombras y el contraste del panel. */
+  --sombra-tarjeta: #0A41740A;
+  --sombra-login: #0A417414;
+  --sombra-equipo: #0A417408;
+  --sombra-panel: #0A417406;
+  --panel-perfil: #FFFFFF12;
+  --panel-seleccion: #FFFFFF18;
+}

@@ -1,0 +1,30 @@
+/* ACCESO: dos columnas, información y formulario. */
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 Arial, sans-serif; background: var(--azul); color: var(--texto); }
+.login-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 30px 20px; }
+.login-layout { width: 100%; max-width: 900px; }
+.login-card { display: grid; grid-template-columns: 0.85fr 1.15fr; border: 1px solid var(--borde); border-radius: 16px; box-shadow: 0 12px 32px var(--sombra-login); overflow: hidden; background: var(--blanco); }
+.login-left { display: flex; flex-direction: column; background: var(--suave); }
+.login-image { display: flex; justify-content: center; padding: 30px 24px 0; background: var(--suave); }
+.login-image img { width: 155px; height: 145px; object-fit: contain; }
+.login-info { padding: 28px; color: var(--azul); }
+.login-info h1 { margin: 0 0 12px; font-size: 25px; }
+.login-info p { font-size: 14px; }
+.login-list { display: flex; flex-direction: column; gap: 7px; margin: 20px 0; font-size: 14px; }
+.login-list span { display: flex; align-items: center; gap: 10px; }
+.login-list img { flex-shrink: 0; }
+.login-back, .login-submit { display: inline-block; padding: 12px 18px; border: 0; border-radius: 8px; background: var(--verde); color: var(--blanco); font-weight: bold; text-decoration: none; cursor: pointer; }
+.login-form-panel { padding: 40px; display: flex; align-items: center; }
+.login-form-content { width: 100%; }
+.login-form-content h2 { margin: 0 0 12px; color: var(--azul); font-size: 28px; }
+.login-subtitle { margin-bottom: 24px; color: var(--gris); }
+.login-group { margin-bottom: 20px; }
+.login-group label { display: block; margin-bottom: 8px; font-weight: bold; font-size: 14px; }
+.login-group input { width: 100%; padding: 12px; border: 1px solid var(--borde); border-radius: 8px; font: inherit; }
+.login-group input:focus { outline: 2px solid var(--verde); outline-offset: 2px; }
+.login-submit { display: block; width: 100%; margin: 0; font: inherit; font-weight: bold; }
+.login-submit:hover, .login-back:hover { background: var(--verde-oscuro); }
+.login-aviso { display: none; padding: 12px; margin-bottom: 18px; background: var(--rojo-suave); color: var(--rojo); border-radius: 8px; }
+.login-help { display: block; margin-top: 18px; color: var(--blanco); text-align: right; text-decoration: none; }
+.login-help-icon { display: inline-grid; place-items: center; width: 38px; height: 38px; margin-right: 8px; border: 2px solid var(--blanco); border-radius: 50%; background: var(--verde); font-size: 22px; }
+@media (max-width: 700px) { .login-card { grid-template-columns: 1fr; } .login-form-panel { padding: 28px; } }

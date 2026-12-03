@@ -1,0 +1,78 @@
+/* 1. BASE. Los colores se cambian en colores.css. */
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 Arial, sans-serif; color: var(--texto); background: var(--blanco); }
+.public-body { display: flex; flex-direction: column; min-height: 100vh; }
+#contenidoPrincipal { flex: 1; }
+a { color: var(--azul); text-decoration: none; }
+img { max-width: 100%; }
+button, input, select, textarea { font: inherit; }
+.contenedor { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
+
+/* 2. ENCABEZADO Y MARCA. */
+.encabezado-principal { background: var(--azul); }
+.encabezado-principal .nombre-marca { color: var(--blanco); }
+.menu-principal { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 104px; }
+.marca-principal, .footer-brand { display: flex; align-items: center; gap: 12px; }
+.marca-logo { width: 72px; height: 78px; object-fit: contain; }
+.nombre-marca { font-size: 34px; font-weight: 900; letter-spacing: -1.5px; color: var(--azul); white-space: nowrap; }
+.nombre-marca span { color: var(--verde); }
+.menu-lista { display: flex; align-items: center; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.menu-lista a { display: inline-block; padding: 10px 0; font-size: 14px; color: var(--blanco); }
+.menu-lista a.active { border-bottom: 3px solid var(--verde); font-weight: bold; }
+.menu-lista .menu-acceso { padding: 12px 22px; border-radius: 9px; background: var(--verde); color: var(--blanco); font-weight: bold; }
+.boton-menu { display: none; border: 0; background: transparent; cursor: pointer; padding: 10px; }
+.boton-menu-linea { display: block; width: 25px; height: 3px; margin: 5px 0; background: var(--blanco); }
+
+/* 3. TÍTULOS, CAMPOS Y BOTONES COMPARTIDOS. */
+.seccion-prime { padding: 48px 0 60px; }
+.section-title-prime { max-width: 800px; margin: 0 auto 32px; text-align: center; }
+.section-title-prime h2 { margin: 0 0 12px; font-size: 34px; color: var(--azul); }
+.section-title-prime p { margin: 0; color: var(--gris); }
+.boton { display: inline-flex; align-items: center; justify-content: center; padding: 14px 22px; border: 1px solid transparent; border-radius: 9px; font-weight: bold; cursor: pointer; }
+.boton-principal { background: var(--verde); color: var(--blanco); }
+.boton-secundario { background: var(--blanco); color: var(--azul); border-color: var(--azul); }
+.boton:hover { background: var(--azul); color: var(--blanco); }
+.campo-formulario { display: block; width: 100%; padding: 13px; border: 1px solid var(--borde); border-radius: 8px; background: var(--blanco); color: var(--texto); }
+.campo-formulario:focus { outline: 2px solid var(--verde); outline-offset: 2px; }
+.login-urbano-group { margin-bottom: 20px; }
+.login-urbano-group label { display: block; margin-bottom: 8px; font-weight: bold; color: var(--azul); }
+.prime-contact-form { border: 1px solid var(--borde); border-radius: 14px; background: var(--blanco); }
+textarea { resize: vertical; }
+
+/* 4. PIE: se usa exactamente igual en todas las secciones. */
+.pie-pagina { margin-top: auto; padding: 38px 0 18px; background: var(--azul); color: var(--blanco); }
+.footer-main { display: grid; grid-template-columns: 1.3fr .7fr 1fr 1fr .8fr; gap: 28px; }
+.footer-col { min-width: 0; }
+.footer-brand .nombre-marca { font-size: 29px; color: var(--blanco); }
+.footer-logo-circle img { width: 62px; height: 66px; object-fit: contain; }
+.pie-pagina h6 { margin: 0 0 14px; font-size: 16px; }
+.pie-pagina p, .pie-pagina li { margin: 0 0 8px; font-size: 13px; color: var(--blanco); }
+.pie-pagina ul { list-style: none; padding: 0; margin: 0; }
+.pie-pagina a { color: var(--blanco); }
+.pie-pagina a:hover { color: var(--verde); }
+.footer-brand-col p { margin-top: 15px; }
+.footer-help-link { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 14px; }
+.footer-help-icon { display: grid; place-items: center; width: 44px; height: 44px; border: 2px solid var(--blanco); border-radius: 50%; background: var(--verde); font-size: 24px; }
+.footer-bottom { display: flex; justify-content: space-between; gap: 15px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--borde); font-size: 12px; }
+
+/* 5. TABLETA Y CELULAR. */
+@media (max-width: 1000px) {
+    .boton-menu { display: block; }
+    .menu-principal { flex-wrap: wrap; }
+    .menu-contenido { display: none; width: 100%; padding-bottom: 20px; }
+    .menu-contenido.menu-abierto { display: block; }
+    .menu-lista { flex-direction: column; align-items: stretch; gap: 8px; }
+    .footer-main { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+    .contenedor { width: calc(100% - 32px); }
+    .nombre-marca { font-size: 29px; }
+    .marca-logo { width: 57px; height: 65px; }
+    .footer-main { grid-template-columns: 1fr; }
+    .footer-help-link { align-items: flex-start; }
+    .footer-bottom { flex-direction: column; }
+}
+
+/* ÁREA DE USUARIO: saludo y un botón, sin JavaScript. */
+.area-usuario { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 24px; padding: 18px 22px; border-radius: 10px; background: var(--suave); }
+.area-usuario strong { display: block; color: var(--azul); font-size: 20px; }

@@ -1,0 +1,16 @@
+/* Colores compartidos en css/colores.css. */
+body.pagina-nosotros { background: var(--blanco); }
+.pagina-nosotros .quienes-somos-page { padding: 48px 0 80px; background: var(--blanco); }
+.pagina-nosotros .nosotros-presentacion { max-width: 900px; margin: 0 auto 36px; }
+.pagina-nosotros .nosotros-separador { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 26px; }
+.pagina-nosotros .nosotros-linea { width: 55px; height: 2px; background: var(--verde); }
+.pagina-nosotros .nosotros-etiqueta { font-size: 21px; font-weight: bold; color: var(--verde); }
+.pagina-nosotros .nosotros-presentacion h1 { margin: 0 0 20px; font-size: clamp(29px, 3vw, 43px); line-height: 1.2; color: var(--azul); }
+.pagina-nosotros .nosotros-presentacion p { font-size: 16px; line-height: 1.8; color: var(--gris); }
+.pagina-nosotros .equipo-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; width: 100%; max-width: 1000px; margin: 0 auto; }
+.pagina-nosotros .team-member-card { display: flex; flex-direction: column; align-items: center; width: 100%; min-width: 0; padding: 0 22px 24px; border: 1px solid var(--borde); border-radius: 14px; background: var(--blanco); overflow: hidden; box-shadow: 0 5px 18px var(--sombra-equipo); text-align: center; }
+.pagina-nosotros .equipo-foto-reservada { width: calc(100% + 44px); height: 166px; margin-bottom: 22px; background: var(--fondo); }
+.pagina-nosotros .team-member-card h2 { min-height: 48px; margin: 10px 0 8px; font-size: 18px; line-height: 1.35; color: var(--azul); }
+.pagina-nosotros .team-member-card p { margin: 0 0 16px; font-size: 14px; color: var(--gris); }
+@media (max-width: 900px) { .pagina-nosotros .equipo-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .pagina-nosotros .equipo-row { grid-template-columns: 1fr; max-width: 340px; } .pagina-nosotros .quienes-somos-page { padding: 32px 0 56px; } }

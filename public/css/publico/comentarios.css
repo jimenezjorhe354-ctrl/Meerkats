@@ -1,0 +1,8 @@
+/* COMENTARIOS: formulario centrado y aviso después de guardar. */
+.comentarios-contenido { display: flex; justify-content: center; }
+.comentarios-ancho { width: 100%; max-width: 700px; }
+.comentarios-formulario-principal { padding: 30px; }
+.comentarios-boton { width: 100%; }
+.comentario-mensaje-exito { padding: 14px; margin-bottom: 18px; border-radius: 8px; background: var(--suave); color: var(--verde-oscuro); }
+.comentario-mensaje-oculto { opacity: 0; transition: opacity .3s; }
+@media (max-width: 600px) { .comentarios-formulario-principal { padding: 22px; } }
