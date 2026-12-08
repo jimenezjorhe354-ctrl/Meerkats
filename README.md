@@ -1,55 +1,72 @@
 # Meerkats
 
-Aplicación web de mandados locales desarrollada por el equipo Meerkats · 4B DSM.
+Aplicación web desarrollada con Laravel para consultar zonas de servicio y solicitar mandados locales.
 
-**Sitio publicado:** <https://meerkats.alwaysdata.net/> 
-**Repositorio público:** <https://github.com/jimenezjorhe354-ctrl/Meerkats>  
-**Reporte técnico U4:** [docs/REPORTE_TECNICO_U4.md](docs/REPORTE_TECNICO_U4.md)
+**Aplicación publicada:** https://meerkats.alwaysdata.net/  
+**Repositorio público:** https://github.com/jimenezjorhe354-ctrl/Meerkats  
+**Reporte de publicación U4:** [docs/REPORTE_TECNICO_U4.md](docs/REPORTE_TECNICO_U4.md)
 
-## Equipo
+## Datos del proyecto
 
-- Jorge Alberto Gómez Jiménez
-- Alan Geovany Gómez Méndez
-- Eduardo Mauricio Hernández Sánchez
-- Maylin Alicia Molina Sánchez
-- Erasmo Avisai Nájera Morales
+- **Equipo:** Meerkats · Grupo 4B DSM
+- **Institución:** Universidad Tecnológica de la Selva
+- **Asignatura:** Aplicaciones web
+- **Unidad:** U4. Publicación de aplicaciones web
+- **Docente:** Armando Méndez Morales
+- **Integrantes:** Jorge Alberto Gómez Jiménez, Alan Geovany Gómez Méndez, Eduardo Mauricio Hernández Sánchez, Maylin Alicia Molina Sánchez y Erasmo Avisai Nájera Morales.
 
-## Tecnologías
+## Tecnologías y servicios
 
-Laravel, PHP, MySQL, HTML, CSS, Composer, phpMyAdmin, FileZilla y GitHub.
+- Laravel y PHP
+- MariaDB / MySQL
+- phpMyAdmin
+- alwaysdata (hosting y subdominio)
+- FileZilla para transferencia SFTP
+- Git y GitHub para control de versiones
 
-## Instalación local de esta copia
+## Publicación
 
-Requisitos: PHP compatible con la versión indicada en `composer.json`, Composer y MySQL/MariaDB.
+El sitio se encuentra publicado en:
 
-1. Clona el repositorio y entra a la carpeta del proyecto.
-2. Instala las dependencias:
+**https://meerkats.alwaysdata.net/**
 
+La aplicación fue transferida al alojamiento de alwaysdata mediante SFTP. La base de datos de producción se creó en MariaDB con el nombre `meerkats_app`. El respaldo SQL incluido en este repositorio corresponde a la base de desarrollo `meerkats_nueva`; para importarlo en otro entorno, primero crea una base de datos vacía y selecciona esa base en phpMyAdmin antes de importar el archivo.
+
+## Preparar una copia local
+
+1. Clona el repositorio:
+   ```bash
+   git clone https://github.com/jimenezjorhe354-ctrl/Meerkats.git
+   cd Meerkats
+   ```
+2. Instala las dependencias de PHP:
    ```bash
    composer install
    ```
-
-3. Copia `.env.example` a `.env`, configura el acceso a una base MySQL local e importa `database/meerkats.sql`.
-4. Genera una clave para el entorno local:
-
+3. Copia `.env.example` a `.env` y configura los datos de tu servidor MySQL/MariaDB local. El ejemplo usa la base `meerkats_nueva`, que es el nombre de la base incluida en el respaldo SQL.
+4. Importa `database/meerkats.sql` en la base local seleccionada mediante phpMyAdmin o una herramienta equivalente.
+5. Genera la clave de la aplicación:
    ```bash
    php artisan key:generate
    ```
-
-5. Inicia Laravel:
-
+6. Inicia el servidor de desarrollo:
    ```bash
    php artisan serve
    ```
-
-6. Abre la dirección local que indique Laravel, normalmente `http://127.0.0.1:8000`.
+7. Abre la dirección local que indique Laravel, normalmente `http://127.0.0.1:8000`.
 
 ## Seguridad
 
-El archivo `.env` real, contraseñas de MySQL, credenciales FTP y claves privadas no se deben subir. Usa `.env.example` como plantilla y guarda los secretos únicamente en el servidor.
+No publiques el archivo `.env` real, contraseñas de bases de datos, credenciales SFTP ni claves de aplicación. El repositorio contiene `.env.example` como plantilla; los secretos deben configurarse únicamente en el entorno correspondiente.
 
-## Alcance de esta copia
+## Estructura principal
 
-Esta publicación contiene el código Laravel y el respaldo SQL que se prepararon para compartir. Al compararla con el sitio, se observó que todavía faltan algunas rutas y pantallas visibles en la aplicación publicada, como el catálogo de repartidores y comentarios. El repositorio debe sincronizarse con la carpeta fuente completa antes de usarse como copia integral del sitio.
+- `app/`: lógica de la aplicación.
+- `bootstrap/`: arranque de Laravel.
+- `config/`: configuración.
+- `database/`: migraciones y respaldo SQL.
+- `docs/`: documentación del despliegue.
+- `public/`: punto de entrada y recursos públicos.
+- `resources/views/`: vistas Blade.
+- `routes/`: rutas web.
 
-El dominio actual está alojado en InfinityFree. El manual de la Unidad 4 pide usar un alojamiento distinto de InfinityFree, por lo que será necesario migrar el sitio a otro proveedor compatible para cumplir ese punto.
