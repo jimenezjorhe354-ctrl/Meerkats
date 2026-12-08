@@ -2,7 +2,7 @@
 
 Aplicación web de mandados locales desarrollada por el equipo Meerkats · 4B DSM.
 
-**Sitio publicado:** <https://meerkats.free.nf/>  
+**Sitio publicado:** https://meerkats.alwaysdata.net/ 
 **Repositorio público:** <https://github.com/jimenezjorhe354-ctrl/Meerkats>  
 **Reporte técnico U4:** [docs/REPORTE_TECNICO_U4.md](docs/REPORTE_TECNICO_U4.md)
 
