@@ -1,104 +1,82 @@
 # Reporte técnico de publicación de Meerkats
 
 **Equipo:** Meerkats · 4B DSM  
-**Asignatura:** Aplicaciones web · Unidad 4: Publicación de aplicaciones web  
-**Docente:** Armando Méndez Morales  
 **Institución:** Universidad Tecnológica de la Selva  
-**Fecha:** 2 de diciembre de 2026
+**Asignatura:** Aplicaciones web  
+**Unidad:** U4. Publicación de aplicaciones web  
+**Docente:** Armando Méndez Morales  
+**Fecha de entrega:** 8 de diciembre de 2026
 
 ## 1. Descripción del proyecto
 
-Meerkats es una aplicación web para conectar a personas con repartidores locales. El sitio presenta información del servicio, zonas y precios base; algunas opciones, como el catálogo y las solicitudes, requieren iniciar sesión. La aplicación está desarrollada con Laravel y utiliza MySQL.
+Meerkats es una aplicación web desarrollada con Laravel para consultar zonas de servicio y solicitar mandados locales. La evidencia de publicación incluye la portada, la consulta de zonas y una pantalla que muestra una sesión iniciada.
 
-**Sitio publicado:** <https://meerkats.free.nf/>  
-**Repositorio público:** <https://github.com/jimenezjorhe354-ctrl/Meerkats>
+- **Aplicación publicada:** https://meerkats.alwaysdata.net/
+- **Repositorio público:** https://github.com/jimenezjorhe354-ctrl/Meerkats
 
-## 2. Herramientas utilizadas
+## 2. Herramientas y servicios utilizados
 
-| Herramienta | Uso en el proyecto |
+| Herramienta o servicio | Uso |
 | --- | --- |
-| Laravel y PHP | Aplicación web y lógica del servidor |
-| MySQL | Almacenamiento de cuentas, zonas, repartidores, comentarios y solicitudes |
-| phpMyAdmin | Exportación e importación del respaldo SQL |
-| InfinityFree | Dominio y alojamiento actualmente utilizado |
-| FileZilla | Transferencia de archivos por FTP a `htdocs` |
-| Composer | Instalación y preparación de dependencias PHP |
-| Git y GitHub | Control de versiones y consulta pública del código |
-| Navegador web | Comprobación del dominio y sus páginas |
+| Laravel y PHP | Desarrollo y ejecución de la aplicación web |
+| alwaysdata | Alojamiento web y subdominio de publicación |
+| MariaDB / MySQL | Administración de la base de datos |
+| phpMyAdmin | Administración e importación de la base de datos |
+| FileZilla | Transferencia de archivos mediante SFTP |
+| Git y GitHub | Control de versiones y publicación del código |
+| Navegador web | Comprobación visual de la aplicación publicada |
 
-## 3. Configuración realizada
+## 3. Configuración del alojamiento
 
-1. Se preparó una copia del proyecto para publicación y se creó un respaldo SQL de la base local `meerkats_nueva`.
-2. En el panel de alojamiento se creó una base MySQL y se copiaron los datos de conexión asignados por el proveedor. Las credenciales se dejaron en la configuración privada del servidor; no se publican en este repositorio ni en este reporte.
-3. Se importó el respaldo SQL con phpMyAdmin. El archivo incluye la estructura de las tablas y los registros de referencia necesarios, como las zonas y tipos de mandado.
-4. Se generó una clave de Laravel para el entorno publicado con `php artisan key:generate --show`. La configuración de producción debe usar `APP_ENV=production`, `APP_DEBUG=false`, el dominio público en `APP_URL` y los datos MySQL del hosting. Las variables se escriben con esta estructura, reemplazando cada valor entre corchetes en el servidor:
+1. Se creó una cuenta en alwaysdata y se configuró un sitio de tipo PHP.
+2. Se asignó el subdominio **meerkats.alwaysdata.net** al sitio.
+3. Se preparó la carpeta pública de Laravel para servir la aplicación desde el alojamiento.
+4. Se transfirieron los archivos del proyecto mediante FileZilla utilizando SFTP. La evidencia del proceso registra 6,853 transferencias y la cola de transferencias vacía.
+5. Se configuró la conexión de la aplicación con la base de datos del servidor mediante las variables de entorno privadas.
 
-   ```dotenv
-   APP_NAME=Meerkats
-   APP_ENV=production
-   APP_KEY=[clave generada con Laravel]
-   APP_DEBUG=false
-   APP_URL=https://meerkats.free.nf
-   DB_CONNECTION=mysql
-   DB_HOST=[servidor MySQL del hosting]
-   DB_PORT=3306
-   DB_DATABASE=[base de datos del hosting]
-   DB_USERNAME=[usuario MySQL del hosting]
-   DB_PASSWORD=[contraseña MySQL del hosting]
-   ```
+## 4. Configuración de la base de datos
 
-   Estos campos son una plantilla; las contraseñas y la clave real no forman parte de la entrega pública.
-5. En el servidor se creó `.env` a partir de `.env.example`. El archivo `.env` real y sus contraseñas no se subieron a GitHub.
-6. En el directorio raíz del proyecto se configuró la redirección a `public/`. La regla recomendada por el material de apoyo es:
+Se creó en alwaysdata la base de datos **meerkats_app**, en el servicio MariaDB 11.8. Posteriormente, se utilizó phpMyAdmin para importar el respaldo SQL. La evidencia de la presentación registra la ejecución de 40 consultas.
 
-   ```apache
-   <IfModule mod_rewrite.c>
-       RewriteEngine On
-       RewriteRule ^(.*)$ /public/$1 [L]
-   </IfModule>
-   ```
+El respaldo incluido en este repositorio, `database/meerkats.sql`, fue exportado de la base de desarrollo `meerkats_nueva`. Para importarlo en otro entorno, se debe seleccionar primero la base de datos de destino en phpMyAdmin. El nombre de la base de producción en alwaysdata es `meerkats_app`.
 
-   Se limpiaron los archivos de caché temporales antes de publicar.
-7. Las carpetas `storage` y `bootstrap/cache` requieren permisos de escritura para que Laravel guarde sesiones, caché y registros.
+## 5. Comprobaciones de la aplicación publicada
 
-## 4. Secuencia de publicación
+La presentación del equipo contiene las siguientes evidencias visuales:
 
-1. Se creó el subdominio `meerkats.free.nf` en InfinityFree.
-2. Se creó la base MySQL desde el panel y se importó `database/meerkats.sql` mediante phpMyAdmin.
-3. Se conectó FileZilla con los datos FTP del panel.
-4. Se transfirieron los archivos del proyecto a la carpeta `htdocs`.
-5. Se configuró `.env` en el servidor con la clave de Laravel, el dominio y la conexión MySQL asignada por el hosting.
-6. Se abrió el dominio desde un navegador y se revisó que cargaran la portada y la consulta de zonas.
-7. El código se publicó en la rama `main` del repositorio GitHub, que quedó con visibilidad pública. El repositorio contiene `.env.example` como plantilla, no el `.env` real.
+| Comprobación | Evidencia |
+| --- | --- |
+| Sitio asignado en alwaysdata | Captura del panel Web → Sites con `meerkats.alwaysdata.net` |
+| Transferencia del proyecto | Captura de FileZilla con transferencias SFTP completadas |
+| Base de datos creada | Captura del panel MySQL con `meerkats_app` |
+| Portada publicada | Captura de la página principal en el dominio público |
+| Consulta de zonas | Captura de las tres zonas de servicio y sus precios |
+| Sesión iniciada | Captura de la aplicación con la opción «Cerrar sesión» visible |
+| Aviso al equipo | Captura del mensaje compartido en el grupo de Aplicaciones Web |
 
-## 5. Pruebas funcionales
+**URL pública:** https://meerkats.alwaysdata.net/
 
-| Prueba | Resultado observado | Estado |
-| --- | --- | --- |
-| Abrir la portada del dominio | Carga la portada y la navegación principal | Correcta |
-| Consultar zonas | Se muestran Centro, Zona norte y Zona sur con sus precios base | Correcta |
-| Abrir el catálogo sin sesión | El sistema dirige a la pantalla de inicio de sesión | Correcta; acceso protegido |
-| Abrir comentarios | Se muestra el formulario público para escribir un comentario | Correcta |
-| Inicio de sesión | La evidencia del equipo muestra la sesión iniciada y la opción “Cerrar sesión” | Evidencia adjunta en la presentación |
-| Crear una solicitud en el dominio público | No se confirmó una prueba enviada desde el dominio durante esta revisión | Pendiente de verificación |
-| Enviar un comentario en el dominio público | No se envió para evitar agregar una publicación real sin autorización | Pendiente de verificación |
+## 6. Repositorio de GitHub
 
-## 6. Enlaces y evidencia
+El código del proyecto se encuentra en un repositorio público, en la rama `main`:
 
-- Aplicación publicada: <https://meerkats.free.nf/>
-- Repositorio: <https://github.com/jimenezjorhe354-ctrl/Meerkats>
-- La presentación complementaria contiene capturas del panel MySQL, transferencia FTP, portada publicada e inicio de sesión.
+https://github.com/jimenezjorhe354-ctrl/Meerkats
 
-## 7. Revisión frente a la rúbrica
+El repositorio incluye los archivos principales de Laravel, vistas Blade, rutas, un archivo de ejemplo de variables de entorno y el respaldo SQL de desarrollo. El archivo `.env` real y las credenciales del alojamiento no deben publicarse.
 
-La rúbrica solicita un reporte técnico con herramientas, secuencia de configuración, secuencia de publicación, pruebas de funcionamiento y la aplicación publicada. Este reporte documenta esos apartados y distingue las pruebas observadas de las que faltan por confirmar.
+## 7. Consideraciones para reproducir el despliegue
 
-**Requisito del alojamiento:** el material de apoyo indica que el hosting debe ser distinto de InfinityFree. La publicación actual usa InfinityFree porque el dominio activo es `meerkats.free.nf`; por lo tanto, este punto no se puede marcar como cumplido todavía. Para cumplirlo completamente, se necesita migrar la aplicación a otro proveedor compatible con Laravel y MySQL y actualizar después el enlace y las evidencias.
-
-**Revisión del código en GitHub:** el repositorio es público y contiene el código Laravel y el respaldo SQL de referencia. Al cotejarlo con la aplicación visible, se observó que esta copia no incluye todas las rutas y pantallas que aparecen en el sitio (por ejemplo, catálogo de repartidores y comentarios). Por ello, el repositorio requiere sincronizarse con la versión fuente completa antes de presentarlo como reproducción integral del sitio.
+- Configurar las credenciales de producción únicamente en el archivo `.env` del servidor.
+- Mantener `APP_DEBUG=false` en producción.
+- No subir contraseñas, claves privadas ni credenciales SFTP al repositorio.
+- Seleccionar la base de datos de destino antes de importar el respaldo SQL.
+- Verificar los permisos de escritura de `storage` y `bootstrap/cache` en el alojamiento.
+- Después de cualquier cambio en el código, comprobar la aplicación en el dominio público.
 
 ## Referencias
 
-- Laravel. (s. f.). *Deployment*. <https://laravel.com/docs/13.x/deployment>
-- Universidad Tecnológica de la Selva. (2026). *Manual de la asignatura Aplicaciones web: Unidad 4, Publicación de aplicaciones web* (pp. 18–29).
-- Video de apoyo indicado en el manual: <https://www.youtube.com/watch?v=5F_gRvkCoNM>
+- Méndez Morales, A. (2026). *Aplicaciones Web U4. Material de clase*. Universidad Tecnológica de la Selva.
+- alwaysdata. (s. f.). *Adding a site*. https://help.alwaysdata.com/en/docs/web-hosting/sites/add-a-site/
+- alwaysdata. (s. f.). *MariaDB / MySQL*. https://help.alwaysdata.com/en/docs/web-hosting/databases/mariadb/
+- phpMyAdmin. (s. f.). *Documentación*. https://docs.phpmyadmin.net/
+- Laravel. (s. f.). *Deployment*. https://laravel.com/docs/13.x/deployment
